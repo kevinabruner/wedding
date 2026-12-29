@@ -10,7 +10,7 @@ echo "--- Searching NetBox for $app_name ---"
 RESULT=$(ansible-inventory --list | jq -r --arg repo "$app_name" '
   ._meta.hostvars | to_entries[] | 
   select(
-    .value.custom_fields.repos == $repo and 
+    .value.custom_fields.repos.value == $repo and 
     (.value.device_roles | contains(["vm-template"]))
   ) | 
   "\(.key) \(.value.custom_fields.vmid)"
